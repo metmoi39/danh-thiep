@@ -159,8 +159,7 @@ function route() {
   const user = me();
   if (!user && !PUBLIC.includes(h)) h = 'login';
   if (user && PUBLIC.includes(h)) h = 'home';
-  document.body.classList.toggle('auth', !user);
-  $('#nav').hidden = !user;
+  document.documentElement.classList.toggle('auth', !user);
   const [page, arg] = h.includes('-') && !h.startsWith('connect') ? [h.slice(0, h.indexOf('-')), h.slice(h.indexOf('-') + 1)] : [h, null];
   const view = VIEWS[page] || VIEWS[h.split('-')[0]] || VIEWS.home;
   const navKey = { contact: 'contacts', preview: 'connect', edit: 'mycard' }[page] || h.split('-')[0];
@@ -472,7 +471,19 @@ async function decodeImage(src) {
   const cv = decodeImage.cv ||= document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round(hh * k);
   const ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.drawImage(src, 0, 0, cv.width, cv.height);
   const id = ctx.getImageData(0, 0, cv.width, cv.height);
-  return jsQR(id.data, id.width, id.height, { inversionAttempts: src.videoWidth ? 'dontInvert' : 'attemptBoth' })?.data || null;
+  const opt = { inversionAttempts: src.videoWidth ? 'dontInvert' : 'attemptBoth' };
+  return jsQR(id.data, id.width, id.height, opt)?.data || jsQR(stretch(id.data), id.width, id.height, opt)?.data || null;
+}
+/* Tăng tương phản (kéo giãn mức xám 1%–99%) giúp đọc mã khi thiếu sáng hoặc màn hình hiển thị mã quá tối. */
+function stretch(d) {
+  const n = d.length / 4, g = new Uint8Array(n), h = new Uint32Array(256);
+  for (let i = 0; i < n; i++) { const v = (d[i * 4] * 77 + d[i * 4 + 1] * 150 + d[i * 4 + 2] * 29) >> 8; g[i] = v; h[v]++; }
+  let lo = 0, hi = 255, c = 0;
+  for (let v = 0; v < 256; v++) { c += h[v]; if (c > n * .01) { lo = v; break; } }
+  c = 0; for (let v = 255; v >= 0; v--) { c += h[v]; if (c > n * .01) { hi = v; break; } }
+  const k = 255 / Math.max(1, hi - lo), o = new Uint8ClampedArray(d.length);
+  for (let i = 0; i < n; i++) { const v = (g[i] - lo) * k; o[i * 4] = o[i * 4 + 1] = o[i * 4 + 2] = v; o[i * 4 + 3] = 255; }
+  return o;
 }
 function scanBind(main) {
   const box = $('#scanner', main), msg = $('#scan-msg', main);

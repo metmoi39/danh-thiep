@@ -14,11 +14,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script>/* Chọn bố cục (có/không thanh điều hướng) trước lần vẽ đầu để tránh dịch chuyển bố cục (CLS) */try{const d=JSON.parse(localStorage.getItem('dt.v1'));if(!d||!d.session)document.documentElement.classList.add('auth')}catch(e){document.documentElement.classList.add('auth')}</script>
 </head>
 <body>
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 
-<aside class="nav" id="nav" hidden>
+<aside class="nav" id="nav">
   <a class="brand" href="#home" aria-label="Danh thiếp – Tổng quan">
     <img src="icons/icon.svg" alt="" width="32" height="32"><span>Danh thiếp</span>
   </a>

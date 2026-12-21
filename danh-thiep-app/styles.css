@@ -3,15 +3,16 @@
   color-scheme:light dark;
   --brand:#0F4C81;          /* màu chủ đạo */
   --brand-ink:#0B3A63;
-  --accent:#FF6B4A;         /* điểm nhấn: nút Kết nối, trạng thái chọn */
+  --accent:#D14424;         /* điểm nhấn: nút Quét/Kết nối (chữ trắng đạt 4,6:1) */
+  --accent-soft:#FF6B4A;    /* cam sáng chỉ dùng trang trí: vòng tròn danh thiếp, khung quét */
   --bg:light-dark(#F3F6FA,#0D131A);
   --surface:light-dark(#FFFFFF,#16202B);
   --surface-2:light-dark(#E9EEF5,#1E2A37);
   --ink:light-dark(#14202E,#E8EEF5);
   --muted:light-dark(#5A6B7E,#9AABBE);
   --line:light-dark(#D7DFE9,#2A3846);
-  --ok:light-dark(#11804A,#4CD08A);
-  --warn:light-dark(#A15C00,#FFB547);
+  --ok:light-dark(#0B6B3C,#4CD08A);
+  --warn:light-dark(#8A4E00,#FFB547);
   --err:light-dark(#C0352B,#FF7A6E);
   --focus:light-dark(#0F4C81,#7FB8F0);
   --r:14px; --r-sm:10px;
@@ -60,7 +61,8 @@ main{padding:var(--sp-5) var(--sp-4) 104px;max-width:1200px;margin:0 auto;outlin
   .nav nav a.nav-main svg{margin:0;width:30px;height:30px}
   main{padding:var(--sp-6) var(--sp-6) var(--sp-6)}
 }
-body.auth{padding-left:0}
+html.auth body{padding-left:0}
+html.auth .nav{display:none}
 
 /* ===== Components ===== */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid transparent;font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;background:var(--brand);color:#fff;transition:filter .15s,transform .1s}
@@ -90,11 +92,11 @@ textarea.in{min-height:90px;resize:vertical}
 .hint{font-size:13px;color:var(--muted);margin-top:4px;display:block}
 
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.chip{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.chip{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
 
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface-2);border-radius:14px;padding:4px;gap:4px;margin-bottom:var(--sp-5)}
-.seg button{min-height:42px;border:0;border-radius:10px;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.seg button{min-height:44px;border:0;border-radius:10px;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
 .seg button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 
 .switch{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:1px solid var(--line);cursor:pointer}
@@ -152,7 +154,7 @@ dl.info dd{margin:0;overflow-wrap:anywhere;font-weight:500}
 .qa svg{width:30px;height:30px;padding:6px;border-radius:10px;background:var(--surface-2);color:var(--brand);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .qa.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .qa.primary svg{background:rgb(255 255 255/.2);color:#fff}
-.qa small{font-weight:500;font-size:13px;opacity:.85}
+.qa small{font-weight:500;font-size:13px}
 @media (max-width:480px){.quick{grid-template-columns:1fr 1fr}.quick .qa.primary{grid-column:1/-1;min-height:84px}}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);margin:var(--sp-5) 0}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--sp-4)}
@@ -164,15 +166,15 @@ dl.info dd{margin:0;overflow-wrap:anywhere;font-weight:500}
 .scanner{position:relative;aspect-ratio:1;max-width:440px;margin:0 auto;border-radius:20px;overflow:hidden;background:#0b1118;display:grid;place-items:center;color:#cfd8e3;text-align:center}
 .scanner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .scanner .frame{position:absolute;inset:18%;border-radius:18px;box-shadow:0 0 0 999px rgb(0 0 0/.45)}
-.scanner .frame::before{content:"";position:absolute;inset:-3px;border:4px solid var(--accent);border-radius:20px;clip-path:polygon(0 0,28% 0,28% 6%,6% 6%,6% 28%,0 28%,0 72%,6% 72%,6% 94%,28% 94%,28% 100%,72% 100%,72% 94%,94% 94%,94% 72%,100% 72%,100% 28%,94% 28%,94% 6%,72% 6%,72% 0,100% 0,100% 100%,0 100%)}
-.scanner .line{position:absolute;left:20%;right:20%;top:20%;height:3px;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:sweep 2s ease-in-out infinite alternate}
+.scanner .frame::before{content:"";position:absolute;inset:-3px;border:4px solid var(--accent-soft);border-radius:20px;clip-path:polygon(0 0,28% 0,28% 6%,6% 6%,6% 28%,0 28%,0 72%,6% 72%,6% 94%,28% 94%,28% 100%,72% 100%,72% 94%,94% 94%,94% 72%,100% 72%,100% 28%,94% 28%,94% 6%,72% 6%,72% 0,100% 0,100% 100%,0 100%)}
+.scanner .line{position:absolute;left:20%;right:20%;top:20%;height:3px;background:var(--accent-soft);box-shadow:0 0 12px var(--accent-soft);animation:sweep 2s ease-in-out infinite alternate}
 @keyframes sweep{to{top:78%}}
 .scanner .msg{position:relative;padding:24px;max-width:320px}
 .qrbox{background:#fff;border-radius:18px;padding:16px;width:min(100%,320px);margin:0 auto;aspect-ratio:1;display:grid;place-items:center}
 .qrbox svg,.qrbox img{width:100%;height:100%;display:block}
 .nfc-ring{width:150px;height:150px;margin:8px auto 20px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--brand);position:relative}
 .nfc-ring svg{width:64px;height:64px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.nfc-ring.on::before,.nfc-ring.on::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--accent);animation:ping 1.8s ease-out infinite}
+.nfc-ring.on::before,.nfc-ring.on::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--accent-soft);animation:ping 1.8s ease-out infinite}
 .nfc-ring.on::after{animation-delay:.9s}
 @keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(1.45);opacity:0}}
 
